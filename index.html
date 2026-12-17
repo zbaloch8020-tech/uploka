@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uploka – Upload once, publish everywhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2FF;--ink:#16133F;--ind:#4B3DFF;--coral:#FF6B4A;--lemon:#FFE45C;--ok:#16C79A;--bad:#E5383B;--mut:#6B6A8F;--tx:var(--ink);--ac:var(--ind);--ac2:var(--ind);--d:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.logo,.price{font-family:var(--d);letter-spacing:-.02em}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:800}h2{font-size:21px;margin:0 0 10px;font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--ind);color:#fff;border:2px solid var(--ink);padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;width:100%}
+label{display:block;color:var(--mut);margin:12px 0 4px;font-size:13px;font-weight:500}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding-top:6px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0 4px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center}.logo.inv{color:#fff}
+.mark{display:inline-grid;grid-template:1fr 1fr/1fr 1fr;gap:2px;width:22px;height:22px;margin-right:8px}
+.mark i{border-radius:4px}.mark i:nth-child(1){background:var(--coral)}.mark i:nth-child(2){background:var(--lemon)}.mark i:nth-child(3){background:var(--ok)}.mark i:nth-child(4){background:var(--ink)}
+.top .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top select{width:auto;padding:7px 10px}
+.pill{background:var(--lemon);border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:700;font-size:13px}
+nav{display:inline-flex;gap:4px;padding:4px;margin:12px 0 0;background:#fff;border:2px solid var(--ink);border-radius:99px;max-width:100%;overflow-x:auto}
+nav button{background:none;border:0;padding:7px 16px;border-radius:99px;color:var(--ink);cursor:pointer;font-weight:700}
+nav button.on{background:var(--ink);color:#fff}
+main.wrap{padding:28px 16px 60px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;margin-bottom:16px}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media(max-width:720px){.g2{grid-template-columns:1fr}.em{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+.hl{background:var(--ind);color:#fff;padding:32px clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.hl h1{font-size:clamp(44px,7vw,84px);line-height:.95;margin:8px 0 0}
+.hl p{max-width:46ch;margin:0;font-size:17px;color:#e4e1ff}
+.hl svg{width:100%;max-width:440px;margin:4px 0}
+.proof{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.proof li{border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:4px 14px;font-size:13px}
+.hr{display:grid;place-items:center;padding:28px 16px}
+.login{width:100%;max-width:400px;box-shadow:6px 6px 0 var(--ink);padding:26px}
+.login .btn{width:100%;margin-top:10px}
+.sep{color:var(--mut);margin:16px 0 4px;font-size:13px;text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hl svg{max-width:320px}}
+.tile{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.tile.t2{animation-delay:.9s}.tile.t3{animation-delay:1.05s}.tile.t4{animation-delay:1.2s}.tile.t1{animation-delay:.75s}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .25s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}@keyframes draw{to{stroke-dashoffset:0}}
+.pb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:2px solid var(--ink);color:#fff;font:800 12px var(--d);margin-right:8px;flex:none}
+.pb.youtube{background:#FF1F3D}.pb.facebook{background:#1877F2;font-size:17px}.pb.instagram{background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF)}.pb.tiktok{background:#111;text-shadow:1px 1px #25F4EE,-1px -1px #FE2C55}
+.plat{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plat>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center}.plat>div:first-child>div{grid-column:1/-1;margin-top:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-right:6px}.dot.on{background:var(--ok)}
+.drop{border:2px dashed var(--ink);border-radius:16px;padding:30px;text-align:center;cursor:pointer;background:#EEEBFF}
+.drop:hover{background:#FFF6BF}
+.pv{display:flex;justify-content:center;background:var(--ink);border-radius:14px;padding:12px;margin-top:12px}
+.frame{position:relative;background:#000;border-radius:10px;overflow:hidden;max-width:100%;transition:aspect-ratio .2s;border:2px solid #fff}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}.frame .mut{color:#b9b6e8}
+.safe{position:absolute;inset:8% 14% 18% 5%;border:2px dashed var(--lemon);border-radius:6px;pointer-events:none}
+.ratio{display:flex;gap:8px}.ratio button{flex:1}
+.chip{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
+.chip input{width:auto}
+.price{font-size:40px;font-weight:800;line-height:1.1}
+.plan{transition:transform .15s,box-shadow .15s}.plan:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.plan.best{background:var(--ind);color:#fff;box-shadow:6px 6px 0 var(--ink)}.plan.best:hover{box-shadow:8px 8px 0 var(--ink)}
+.plan.best .mut,.plan.best ul.f,.plan.best s{color:#d9d6ff}.plan.best .per{color:var(--lemon)}.plan.best .btn{background:var(--lemon);color:var(--ink)}
+.plan{position:relative;margin-top:6px}.tag{position:absolute;top:-15px;left:16px;margin:0;background:var(--lemon);color:var(--ink);border:2px solid var(--ink);font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;transform:rotate(-3deg)}
+s{color:var(--mut)}.save{display:inline-block;background:var(--coral);color:var(--ink);border:2px solid var(--ink);font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;display:block;width:max-content;margin:6px 0 0}
+.per{color:var(--ind);font-weight:700}
+.bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.note{background:#FFF6BF;border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid var(--lemon);padding:10px 18px;border-radius:12px;display:none;z-index:9}
+ul.f{padding-left:18px;margin:10px 0;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.ln{animation:none;stroke-dashoffset:0}.tile{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+/* ===== SETTINGS: change these ===== */
+const CONFIG={
+  appName:"Uploka",
+  freeVideos:3,
+  apiUrl:"", // leave empty if your server also serves this page (Render). Otherwise put your server address here, e.g. "https://uploka.onrender.com"
+  googleClientId:"", // paste your Google OAuth Client ID here when you add a real backend
+  // Prices: edit freely. Keys: monthly, half (6 months), year
+  prices:{
+    // monthly = 1 month price. half = 6 months price. year = 12 months price.
+    USD:{sym:"$",monthly:20,half:72,year:120},
+    EUR:{sym:"€",monthly:18,half:65,year:108},
+    GBP:{sym:"£",monthly:16,half:58,year:96}
+  }
+};
+const COUNTRIES=[
+ ["United States","USD"],["Canada","USD"],["Pakistan","USD"],["India","USD"],["United Arab Emirates","USD"],["Saudi Arabia","USD"],["Bangladesh","USD"],["Turkey","USD"],["Australia","USD"],
+ ["United Kingdom","GBP"],
+ ["Germany","EUR"],["France","EUR"],["Italy","EUR"],["Spain","EUR"],["Netherlands","EUR"],["Belgium","EUR"],["Ireland","EUR"],["Portugal","EUR"],["Austria","EUR"],["Greece","EUR"],["Finland","EUR"]
+];
+const PLATS=[["youtube","YouTube"],["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"]];
+const PLAN_DEFS=[["monthly","1 Month",1,500,""],["half","6 Months",6,2000,"Most popular"],["year","1 Year",12,6000,"Best value"]];
+
+/* ===== STATE ===== */
+let S={user:null,country:"United States",connected:{},used:0,plan:null,quota:0,total:0,history:[],tab:"upload"};
+try{Object.assign(S,JSON.parse(localStorage.getItem("uploka")||"{}"))}catch(e){}
+let ratio="9:16",videoURL=null,fileName="";
+const save=()=>{try{localStorage.setItem("uploka",JSON.stringify(S))}catch(e){}};
+const cur=()=>CONFIG.prices[(COUNTRIES.find(c=>c[0]===S.country)||[0,"USD"])[1]];
+const $=s=>document.querySelector(s);
+const pb=k=>`<span class="pb ${k}">${{youtube:"YT",facebook:"f",instagram:"IG",tiktok:"TT"}[k]}</span>`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
+
+let API="",LIVE=false;
+async function api(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+(S.token||"")}});
+  if(r.status===401){S.token=null;S.user=null;save();render();throw new Error("Please log in again")}
+  return r;
+}
+async function sync(){try{const j=await(await api("/api/status")).json();S.user=j.user;S.connected=j.connected;save()}catch(e){}}
+
+/* ===== LOGIN ===== */
+function login(kind,email){
+  S.user={name:email?email.split("@")[0]:"Google User",email:email||"user@gmail.com",via:kind};save();render();
+}
+function renderLogin(){
+  return `<div class="hero">
+   <section class="hl"><div class="logo inv"><span class="mark"><i></i><i></i><i></i><i></i></span> Uploka</div>
+    <h1>One video.<br>Four feeds.</h1>
+    <p>Upload once. Uploka fits the video to each screen and publishes it to YouTube, Facebook, Instagram and TikTok.</p>
+    <svg viewBox="0 0 440 380" role="img" aria-label="One video fanning out to YouTube, Facebook, Instagram and TikTok">
+     <g fill="none" stroke="#FFE45C" stroke-width="3" stroke-linecap="round"><path class="ln" pathLength="1" d="M220 190L75 46"/><path class="ln" pathLength="1" d="M220 190L365 46"/><path class="ln" pathLength="1" d="M220 190L75 334"/><path class="ln" pathLength="1" d="M220 190L365 334"/></g>
+     <g stroke="#16133F" stroke-width="3"><rect x="175" y="110" width="90" height="160" rx="16" fill="#fff"/><path d="M205 165v34l28-17z" fill="#FF6B4A"/></g>
+     <text x="220" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#16133F">1 upload</text>
+     <g stroke="#16133F" stroke-width="3" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">
+      <g class="tile t1"><rect x="20" y="20" width="110" height="52" rx="14" fill="#FF1F3D"/><text x="75" y="51" stroke="none">YouTube</text></g>
+      <g class="tile t2"><rect x="310" y="20" width="110" height="52" rx="14" fill="#1877F2"/><text x="365" y="51" stroke="none">Facebook</text></g>
+      <g class="tile t3"><rect x="20" y="308" width="110" height="52" rx="14" fill="#D62976"/><text x="75" y="339" stroke="none">Instagram</text></g>
+      <g class="tile t4"><rect x="310" y="308" width="110" height="52" rx="14" fill="#111"/><text x="365" y="339" stroke="none">TikTok</text></g>
+     </g></svg>
+    <ul class="proof"><li>Auto-reframe to 9:16 or 16:9</li><li>Safe-zone preview</li><li>3 free uploads, no card</li></ul>
+   </section>
+   <section class="hr"><div class="login card">
+    <h2>Start posting</h2><p class="mut" style="margin:0 0 6px">Log in to connect your accounts.</p>
+    <button class="btn" id="g">Continue with Google</button>
+    ${LIVE?"":`<div class="sep">or use your email</div>
+    <input id="em" type="email" placeholder="Email address" aria-label="Email">
+    <input id="pw" type="password" placeholder="Password" style="margin-top:8px" aria-label="Password">
+    <button class="btn ghost" id="e">Log in / Sign up</button>
+    <p class="mut" style="font-size:12px;margin-top:16px">Demo mode: login is simulated in the browser.</p>`}
+   </div></section></div>`;
+}
+
+/* ===== MAIN ===== */
+function render(){
+  const root=$("#app");
+  if(!S.user){root.innerHTML=renderLogin();
+    $("#g").onclick=()=>LIVE?location.href=API+"/auth/google/login":login("google");
+    if($("#e"))$("#e").onclick=()=>{const e=$("#em").value.trim();if(!/^\S+@\S+\.\S+$/.test(e)||$("#pw").value.length<6)return toast("Enter a valid email and a password of 6+ characters.");login("email",e)};
+    return}
+  root.innerHTML=`<header><div class="wrap">
+    <div class="top"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i></span>Uploka</div>
+    <div class="r"><select id="ct" aria-label="Country">${COUNTRIES.map(c=>`<option ${c[0]===S.country?"selected":""}>${c[0]}</option>`).join("")}</select>
+    <span class="pill">${left()} uploads left</span><span class="mut em">${esc(S.user.email)}</span><button class="btn ghost" id="lo">Log out</button></div></div>
+    <nav>${[["upload","Upload"],["results","Results"],["accounts","Accounts"],["plans","Plans"]].map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]}</button>`).join("")}</nav>
+  </div></header><main class="wrap" id="view"></main>`;
+  $("#ct").onchange=e=>{S.country=e.target.value;save();render()};
+  $("#lo").onclick=()=>{S.user=null;S.token=null;if(LIVE)S.connected={};save();render()};
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;save();render()});
+  ({upload:viewUpload,results:viewResults,accounts:viewAccounts,plans:viewPlans})[S.tab]();
+}
+
+/* ===== ACCOUNTS ===== */
+function viewAccounts(){
+  $("#view").innerHTML=`<h1>Connected accounts</h1><p class="mut">Connect each platform once. Videos go to every connected account.</p>
+  ${LIVE?'<div class="note">Facebook and Instagram connect together through Meta. Instagram must be a Business or Creator account linked to your Facebook Page.</div>':'<div class="note">Demo mode: Connect is simulated.</div>'}
+  <div class="grid g4">${PLATS.map(([k,n])=>`<div class="card"><div class="plat"><div>${pb(k)}<b>${n}</b><div class="mut" style="font-size:13px"><span class="dot ${S.connected[k]?"on":""}"></span>${S.connected[k]?"Connected"+(typeof S.connected[k]==="string"?": "+esc(S.connected[k]):""):"Not connected"}</div></div>
+  <button class="btn ${S.connected[k]?"ghost":""}" data-k="${k}">${S.connected[k]?"Disconnect":"Connect"}</button></div></div>`).join("")}</div>`;
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{const k=b.dataset.k;
+    if(!LIVE){S.connected[k]=!S.connected[k];save();return viewAccounts()}
+    try{
+      if(S.connected[k]){await api("/api/disconnect/"+k,{method:"POST"});await sync();return viewAccounts()}
+      const j=await(await api("/api/connect/"+k)).json();if(!j.url)throw new Error(j.error||"Could not start login");location.href=j.url;
+    }catch(e){toast(e.message)}});
+}
+
+/* ===== UPLOAD ===== */
+const left=()=>S.plan?Math.max(0,S.quota):Math.max(0,CONFIG.freeVideos-S.used);
+function viewUpload(){
+  const conn=PLATS.filter(([k])=>S.connected[k]);
+  $("#view").innerHTML=`<h1>Upload a video</h1>
+  <p class="mut">${S.plan?`Plan active: ${esc(S.plan)}. ${S.quota} of ${S.total} videos left.`:`Free demo: ${left()} of ${CONFIG.freeVideos} videos left.`}</p>
+  <div class="grid g2">
+   <div class="card"><div class="drop" id="dz"><b>Choose a video</b><div class="mut">MP4, MOV or WebM</div><input id="file" type="file" accept="video/*" hidden></div>
+    <label>Format</label><div class="ratio"><button class="btn ${ratio==="9:16"?"":"ghost"}" data-r="9:16">9:16 Vertical</button><button class="btn ${ratio==="16:9"?"":"ghost"}" data-r="16:9">16:9 Wide</button></div>
+    <div class="pv"><div class="frame" id="fr" style="aspect-ratio:${ratio.replace(":"," / ")};height:${ratio==="9:16"?"360px":"auto"};width:${ratio==="9:16"?"auto":"100%"}">${videoURL?`<video src="${videoURL}" controls playsinline muted></video><div class="safe" title="Safe zone"></div>`:`<div class="mut" style="padding:30px;text-align:center">Preview appears here</div>`}</div></div>
+    <p class="mut" style="font-size:12px">The dashed box shows where text and faces stay clear of buttons and captions.</p></div>
+   <div class="card"><h2>Publish to</h2>
+    ${conn.length?`<div class="grid">${conn.map(([k,n])=>`<div class="chip"><input type="checkbox" id="c_${k}" checked>${pb(k)}<label for="c_${k}" style="margin:0;color:var(--ink);font-weight:700">${n}</label></div>`).join("")}</div>`:`<p class="mut">No accounts connected yet. <a href="#" id="go" style="color:var(--ac)">Connect accounts</a></p>`}
+    <label for="ti">Title</label><input id="ti" placeholder="Video title">
+    <label for="ca">Caption and hashtags</label><textarea id="ca" rows="4" placeholder="Write a caption for all platforms"></textarea>
+    <div class="bar" id="bar" hidden><i></i></div>
+    <button class="btn" id="pub" style="margin-top:14px;width:100%">Publish</button></div>
+  </div>`;
+  const dz=$("#dz"),f=$("#file");
+  dz.onclick=()=>f.click();
+  f.onchange=()=>{const v=f.files[0];if(!v)return;if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(v);fileName=v.name;videoFile=v;const t=$("#ti");viewUpload();$("#ti").value=fileName.replace(/\.[^.]+$/,"")};
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ratio=b.dataset.r;const t=$("#ti")?.value,c=$("#ca")?.value;viewUpload();$("#ti").value=t;$("#ca").value=c});
+  const go=$("#go");if(go)go.onclick=e=>{e.preventDefault();S.tab="accounts";save();render()};
+  $("#pub").onclick=publish;
+}
+let videoFile=null;
+async function publish(){
+  const sel=PLATS.filter(([k])=>S.connected[k]&&$("#c_"+k)?.checked);
+  if(!videoURL)return toast("Choose a video first.");
+  if(!sel.length)return toast("Connect and select at least one platform.");
+  if(!$("#ti").value.trim())return toast("Add a title.");
+  if(left()<1){toast("No uploads left. Pick a plan to continue.");S.tab="plans";save();return render()}
+  const bar=$("#bar");bar.hidden=false;$("#pub").disabled=true;
+  const title=$("#ti").value.trim(),caption=$("#ca").value;
+  let p=0;const iv=setInterval(()=>{p=Math.min(p+8,90);bar.firstChild.style.width=p+"%"},250);
+  let results;
+  try{
+    if(LIVE){
+      const fd=new FormData();fd.append("video",videoFile);fd.append("title",title);fd.append("caption",caption);fd.append("ratio",ratio);fd.append("platforms",JSON.stringify(sel.map(x=>x[0])));
+      const r=await api("/api/publish",{method:"POST",body:fd});
+      if(!r.ok)throw new Error("Server replied "+r.status);
+      results=(await r.json()).results;
+    }else{
+      await new Promise(r=>setTimeout(r,1800));
+      results=sel.map(([k])=>Math.random()<.15?{platform:k,status:"failed",error:"Demo: simulated failure (expired token)"}:{platform:k,status:"published",url:""});
+    }
+  }catch(e){results=sel.map(([k])=>({platform:k,status:"failed",error:e.message}))}
+  clearInterval(iv);
+  if(results.some(r=>r.status==="published"||r.status==="draft")){if(S.plan)S.quota--;else S.used++}
+  S.history.unshift({time:Date.now(),title,ratio,file:fileName,demo:!LIVE,results});
+  S.history=S.history.slice(0,50);S.tab="results";save();toast("Upload finished. Check the results.");render();
+}
+
+/* ===== RESULTS ===== */
+function viewResults(){
+  const h=S.history,col={published:"var(--ok)",draft:"var(--ac2)",failed:"var(--bad)"},txt={published:"Published",failed:"Failed",processing:"Processing",draft:"Sent to drafts"};
+  $("#view").innerHTML=`<h1>Results</h1><p class="mut">Every upload and what happened on each platform.</p>
+  ${LIVE?"":`<div class="note">Demo mode: these results are simulated. When your server is connected (CONFIG.apiUrl), this page shows the real status and a link to each live post.</div>`}
+  ${h.length?h.map((e,i)=>`<div class="card"><b>${esc(e.title)}</b><div class="mut" style="font-size:13px">${new Date(e.time).toLocaleString()}, ${e.ratio}${e.demo?", demo":""}</div>
+  <div class="grid" style="margin-top:10px">${e.results.map((r,j)=>`<div class="chip" style="justify-content:space-between;flex-wrap:wrap"><span>${pb(r.platform)}<span class="dot" style="background:${col[r.status]||"#f59e0b"}"></span><b>${esc((PLATS.find(x=>x[0]===r.platform)||[0,r.platform])[1])}</b> ${txt[r.status]||esc(r.status)}</span>
+  <span>${r.note?`<span class="mut">${esc(r.note)} </span>`:""}${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--ac)">View post</a>`:""}${r.status==="failed"?`<span class="mut">${esc(r.error||"")}</span> <button class="btn ghost" data-re="${i}:${j}">Retry</button>`:""}</span></div>`).join("")}</div></div>`).join(""):`<div class="card mut">No uploads yet. Publish a video and the result shows here.</div>`}
+  ${h.length?'<button class="btn ghost" id="clr">Clear history</button>':""}`;
+  document.querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.re.split(":").map(Number),e=S.history[i];
+    if(!e.demo)return toast("Upload the video again from the Upload tab.");
+    e.results[j]={platform:e.results[j].platform,status:"published",url:""};save();viewResults()});
+  const c=$("#clr");if(c)c.onclick=()=>{S.history=[];save();viewResults()};
+}
+
+/* ===== PLANS ===== */
+function viewPlans(){
+  const c=cur(),code=Object.keys(CONFIG.prices).find(k=>CONFIG.prices[k]===c),f=n=>+n.toFixed(2);
+  $("#view").innerHTML=`<h1>Plans</h1><p class="mut">Prices for ${esc(S.country)} in ${code}. The longer the plan, the less each video and each month costs.</p>
+  <div class="grid g4">
+   <div class="card"><h2>Free demo</h2><div class="price">${c.sym}0</div><div class="mut">Try it first</div><ul class="f"><li>${CONFIG.freeVideos} video uploads</li><li>All four platforms</li></ul><button class="btn ghost" disabled>${S.plan?"Included":"Current plan"}</button></div>
+   ${PLAN_DEFS.map(([k,n,m,v,tag])=>{const p=c[k],orig=c.monthly*m,pct=Math.round(100-p/orig*100);
+    return `<div class="card plan ${k==="year"?"best":""}">${tag?`<span class="tag">${tag}</span>`:""}<h2>${n}</h2>
+    <div>${m>1?`<s>${c.sym}${orig}</s> `:""}<span class="price">${c.sym}${p}</span>${m>1?`<span class="save">Save ${pct}%</span>`:""}</div>
+    <div class="per">${c.sym}${f(p/m)} per month</div>
+    <ul class="f"><li><b>${v.toLocaleString()}</b> video uploads</li><li>${c.sym}${(p/v).toFixed(3)} per video</li><li>All four platforms</li><li>Unlimited channels</li><li>9:16 and 16:9 formats</li></ul>
+    <button class="btn" data-p="${k}" ${S.plan===n?"disabled":""}>${S.plan===n?"Active":"Choose "+n}</button></div>`}).join("")}
+  </div>
+  <div class="note">Demo mode: Choose only activates the plan locally. Connect Stripe or PayPal for real payments.</div>`;
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const d=PLAN_DEFS.find(p=>p[0]===b.dataset.p);S.plan=d[1];S.quota=S.total=d[3];save();toast("Plan activated (demo)");viewPlans()});
+}
+async function boot(){
+  try{const u=CONFIG.apiUrl||location.origin;const j=await(await fetch(u+"/health")).json();if(j.app==="uploka"){LIVE=true;API=u}}catch(e){}
+  if(LIVE){
+    const h=new URLSearchParams(location.hash.slice(1));
+    if(h.get("token")){S.token=h.get("token");S.tab="accounts"}
+    if(h.get("connected")){S.tab="accounts";toast("Account connected")}
+    if(h.get("error")){S.tab="accounts";toast(h.get("error"))}
+    history.replaceState(null,"",location.pathname);
+    if(S.token)await sync();else{S.user=null;S.connected={}}
+  }
+  render();
+}
+boot();
+</script>
+<!--
+WHAT THIS FILE IS: a working front-end prototype. Login, account connection, publishing and payment are simulated.
+YOUR SERVER CONTRACT (set CONFIG.apiUrl): POST {apiUrl}/api/publish, multipart form fields: video, title, caption, ratio, platforms (JSON list such as ["youtube","tiktok"]).
+It must answer JSON: {"results":[{"platform":"youtube","status":"published","url":"https://..."},{"platform":"tiktok","status":"failed","error":"reason"}]}
+The Results tab then shows the real status and a link to each live post.
+TO MAKE IT REAL YOU NEED A SERVER THAT:
+1. Handles OAuth for Google/YouTube, Meta (Facebook + Instagram) and TikTok, and stores tokens securely.
+2. Receives the video, converts it with FFmpeg (9:16 or 16:9), and calls each platform's upload API.
+3. Takes payments (Stripe) and tracks each user's plan and free videos.
+Platforms require app review before other people's accounts can post.
+-->
+</body>
+</html>
